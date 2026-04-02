@@ -70,12 +70,12 @@ controller_server:
   ros__parameters:
     # Required for controller_server's TwistPublisher (cmd_vel -> cmd_vel_nav); not inherited from FollowPath.
     enable_stamped_cmd_vel: true
-    controller_frequency: 4.0
+    controller_frequency: 10.0
     costmap_update_timeout: 0.30
     min_x_velocity_threshold: 0.001
     min_y_velocity_threshold: 0.001
     min_theta_velocity_threshold: 0.001
-    failure_tolerance: 0.3
+    failure_tolerance: 0.2
     progress_checker_plugins: ["progress_checker"]
     goal_checker_plugins: ["goal_checker"]
     controller_plugins: ["FollowPath"]
@@ -96,7 +96,7 @@ controller_server:
       debug_trajectory_details: true
       min_vel_x: 0.0
       min_vel_y: 0.0
-      max_vel_x: 1.2
+      max_vel_x: 0.5
       max_vel_y: 0.0
       max_vel_theta: 2.5
       min_speed_xy: 0.0
@@ -152,7 +152,7 @@ local_costmap:
       rolling_window: true
       width: 3
       height: 3
-      resolution: 0.2
+      resolution: 0.05
       robot_radius: 0.1
       plugins: ["voxel_layer", "inflation_layer"]
       inflation_layer:
